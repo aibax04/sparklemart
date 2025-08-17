@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkleMart POS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Store Name -->
+        <header class="header">
+            <h1 class="store-name">SparkleMart</h1>
+            <div class="current-time" id="current-time"></div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Product Display Section -->
+            <section class="products-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search products..." id="search-input">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="all">All</button>
+                    <button class="category-tab" data-category="groceries">Groceries</button>
+                    <button class="category-tab" data-category="electronics">Electronics</button>
+                    <button class="category-tab" data-category="clothing">Clothing</button>
+                    <button class="category-tab" data-category="stationery">Stationery</button>
+                </div>
+
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Cart and Payment Section -->
+            <section class="cart-section">
+                <div class="cart-header">
+                    <h2>Your Cart</h2>
+                    <span class="item-count" id="item-count">0 items</span>
+                </div>
+
+                <div class="cart-items" id="cart-items">
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (5%):</span>
+                        <span id="tax">₹0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                </div>
+
+                <div class="payment-options">
+                    <h3>Payment Method</h3>
+                    <div class="payment-methods">
+                        <button class="payment-method active" id="cash-payment">
+                            <i class="fas fa-money-bill-wave"></i> Cash
+                        </button>
+                        <button class="payment-method" id="upi-payment">
+                            <i class="fas fa-mobile-alt"></i> UPI
+                        </button>
+                    </div>
+
+                    <div class="payment-details" id="cash-details">
+                        <div class="input-group">
+                            <label>Amount Received</label>
+                            <input type="number" id="amount-received" placeholder="0.00">
+                        </div>
+                        <div class="input-group">
+                            <label>Change</label>
+                            <input type="text" id="change-amount" placeholder="0.00" readonly>
+                        </div>
+                    </div>
+
+                    <div class="payment-details hidden" id="upi-details">
+                        <div class="upi-qr-code">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=sparklemart@upi&pn=SparkleMart&mc=5411&tn=Retail%20Purchase" alt="UPI QR Code">
+                            <p>Scan to pay via UPI</p>
+                        </div>
+                    </div>
+
+                    <button class="checkout-btn" id="checkout-btn">
+                        <i class="fas fa-paper-plane"></i> Complete Sale
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-product-image">
+                <img id="modal-product-img" src="" alt="">
+                <div class="product-badge" id="modal-product-badge"></div>
+            </div>
+            <div class="modal-product-details">
+                <h2 id="modal-product-name"></h2>
+                <p class="product-category" id="modal-product-category"></p>
+                <p class="product-description" id="modal-product-description"></p>
+                <div class="product-price">
+                    <span id="modal-product-price"></span>
+                    <span class="original-price" id="modal-original-price"></span>
+                </div>
+                <div class="quantity-selector">
+                    <button class="quantity-btn minus"><i class="fas fa-minus"></i></button>
+                    <input type="number" value="1" min="1" id="modal-product-quantity">
+                    <button class="quantity-btn plus"><i class="fas fa-plus"></i></button>
+                </div>
+                <button class="add-to-cart-btn" id="modal-add-to-cart">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Effect Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Audio Elements -->
+    <audio id="add-to-cart-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3"></audio>
+    <audio id="checkout-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-cash-register-purchase-881.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
